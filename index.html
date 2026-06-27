@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e1726">
+<title>Event English Daily — 5分でイベント英語</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --bg:#0e1726; --card:#172132; --card2:#1f2b40; --line:#2a3a55;
+    --txt:#eaf0fb; --sub:#9fb0cc; --accent:#4ade80; --accent2:#38bdf8;
+    --warn:#fbbf24; --danger:#f87171; --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.6;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
+  .wrap{max-width:520px;margin:0 auto;padding:16px 16px 40px}
+  .hidden{display:none!important}
+  h1,h2,h3{margin:0}
+  .muted{color:var(--sub)}
+  .small{font-size:13px}
+  .top{display:flex;align-items:center;justify-content:space-between;margin:6px 0 18px}
+  .top .title{font-size:18px;font-weight:700;letter-spacing:.2px}
+  .streak{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);
+    padding:6px 12px;border-radius:999px;font-weight:700}
+  .streak .n{color:var(--warn)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+  .card.primary{background:linear-gradient(160deg,#15314a,#172132)}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:700;margin-bottom:8px}
+  .cta-title{font-size:21px;font-weight:800;margin-bottom:4px}
+  .row{display:flex;align-items:center;gap:10px}
+  .spacer{flex:1}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:14px;font-weight:700;font-size:16px;
+    padding:14px 18px;transition:transform .05s ease, background .15s ease}
+  button:active{transform:scale(.97)}
+  .btn-primary{background:var(--accent);color:#06281a;width:100%}
+  .btn-accent{background:var(--accent2);color:#062336;width:100%}
+  .btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+  .btn-line{background:transparent;color:var(--sub);border:1px solid var(--line)}
+  .btn-sm{font-size:14px;padding:10px 14px;border-radius:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .done-chip{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;font-size:14px}
+  .ring{position:relative;width:54px;height:54px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .step-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--sub)}
+  .bar{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar > i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+  .jp-prompt{font-size:20px;font-weight:700;margin:10px 0 4px}
+  .en-line{font-size:23px;font-weight:800;line-height:1.4;margin:6px 0}
+  .en-jp{color:var(--sub);font-size:15px}
+  .cat-tag{display:inline-block;font-size:12px;color:var(--accent2);font-weight:700;margin-bottom:8px}
+  .center{text-align:center}
+  .big-emoji{font-size:52px;margin:6px 0}
+  .speakbox{background:var(--card2);border:1px dashed var(--line);border-radius:14px;padding:16px;margin:14px 0;text-align:center;color:var(--sub)}
+  .heard{color:var(--accent2);font-style:italic}
+  .witem{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card2)}
+  .wword{font-size:18px;font-weight:800}
+  .wmean{color:var(--accent);font-weight:700}
+  .tabbar{display:flex;gap:8px;margin-bottom:14px}
+  .tabbar button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--sub);font-size:14px}
+  .tabbar button.on{background:var(--card2);color:var(--txt);border-color:var(--accent2)}
+  .iconbtn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:18px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b1320;border:1px solid var(--line);
+    color:var(--txt);padding:12px 18px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1}
+  a{color:var(--accent2)}
+  .foot{margin-top:22px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="title">🎤 Event English <span class="muted small">Daily</span></div>
+    <div class="row" style="gap:8px">
+      <button class="iconbtn" id="lvlChip" style="font-size:13px;padding:6px 10px;font-weight:700">初級 ▾</button>
+      <div class="streak" title="連続日数"><span>🔥</span><span class="n" id="streakN">0</span><span class="small muted">日</span></div>
+    </div>
+  </div>
+
+  <section id="home">
+    <div class="card primary">
+      <div class="eyebrow">今日の5分 · メイン</div>
+      <div class="cta-title">イベント英語デイリー</div>
+      <p class="muted small" style="margin:2px 0 16px">国際スタートアップイベントで自分から話すための、声に出す5分。聞く→言う→返すを反復します。</p>
+      <div id="homeSpeakDone" class="done-chip hidden">✅ 今日は完了 — おつかれさま！</div>
+      <button class="btn-primary" id="startSpeak">▶ 今日のセッションを始める</button>
+      <button class="btn-line btn-sm" id="restartSpeak" style="width:100%;margin-top:10px;display:none">もう一度やる</button>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="ring" id="ringWrap">
+          <svg width="54" height="54"><circle cx="27" cy="27" r="23" stroke="#2a3a55" stroke-width="6" fill="none"></circle>
+          <circle id="ringFg" cx="27" cy="27" r="23" stroke="#4ade80" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="144" stroke-dashoffset="144"></circle></svg>
+          <div class="lab" id="ringLab">0%</div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:2px">単語(おまけ)</div>
+          <div style="font-weight:800;font-size:17px">今日の単語</div>
+          <div class="muted small" id="vocabSub">語彙もコツコツ。</div>
+        </div>
+        <div class="spacer"></div>
+      </div>
+      <button class="btn-accent" id="startVocab" style="margin-top:14px">単語を見る</button>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div><div style="font-weight:700">設定・インストール</div><div class="muted small" id="installHint">ホーム画面に追加すると毎日ワンタップ。</div></div>
+        <button class="iconbtn" id="openSettings">⚙️</button>
+      </div>
+      <div id="settingsBox" class="hidden" style="margin-top:14px">
+        <label class="small muted">英語レベル(出題の難易度を調整)</label>
+        <div class="grid2" id="lvlBtns" style="margin:6px 0 14px;grid-template-columns:1fr 1fr 1fr 1fr">
+          <button class="btn-line btn-sm" data-lvl="1">初級</button>
+          <button class="btn-line btn-sm" data-lvl="2">中級</button>
+          <button class="btn-line btn-sm" data-lvl="3">中上級</button>
+          <button class="btn-line btn-sm" data-lvl="4">上級</button>
+        </div>
+        <label class="small muted">毎日のリマインド時刻(端末通知・任意)</label>
+        <div class="row" style="margin-top:6px">
+          <input id="remTime" type="time" style="background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font-size:15px">
+          <button class="btn-ghost btn-sm" id="saveRem">保存</button>
+        </div>
+        <p class="small muted" style="margin-top:8px">※ブラウザを開いている間のみ通知します(常駐通知はOS設定/PWAインストール時に有効)。</p>
+      </div>
+    </div>
+
+    <div class="foot small muted">Event English Daily v4 · 目的=国際イベントで話せる / 設計=習慣化 · データはこの端末内のみ</div>
+  </section>
+
+  <section id="speak" class="hidden">
+    <div class="step-meta">
+      <button class="btn-line btn-sm" id="speakExit">← 戻る</button>
+      <span class="pill" id="stepPill">ウォームアップ</span>
+    </div>
+    <div class="bar"><i id="speakBar"></i></div>
+    <div class="card" id="speakCard" style="margin-top:14px"></div>
+  </section>
+
+  <section id="vocab" class="hidden">
+    <div class="step-meta">
+      <button class="btn-line btn-sm" id="vocabExit">← 戻る</button>
+      <span class="pill" id="vocabCount"></span>
+    </div>
+    <div class="tabbar">
+      <button data-vtab="learn" class="on">学ぶ</button>
+      <button data-vtab="quiz">クイズ</button>
+    </div>
+    <div id="vLearn"></div>
+    <div id="vQuiz" class="hidden"></div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="words.js"></script>
+<script src="questions.js"></script>
+<script>
+"use strict";
+
+const $ = (s)=>document.querySelector(s);
+const todayKey = ()=> new Date().toISOString().slice(0,10);
+function dayIndex(){ return Math.floor((Date.now() - new Date(2026,0,1).getTime())/86400000); }
+function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||"null"); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),1600); }
+
+/* ---------- level ---------- */
+const LEVELS={1:"初級",2:"中級",3:"中上級",4:"上級"};
+function getLevel(){ return store("dv4_level")||1; }   // 既定=初級(ヒアリング結果)
+function setLevel(l){ store("dv4_level", l); }
+function phraseLevel(p){ const n=((p&&p.en)||"").trim().split(/\s+/).length; return n<=5?1:(n<=8?2:3); }
+function wordLevel(w){ const L=((w)||"").length; return L<=5?1:(L<=8?2:3); }
+function ttsRate(){ return ({1:0.82,2:0.9,3:0.95,4:1.0})[getLevel()]||0.9; }
+function levelPool(pool, lvlFn){ const lv=getLevel(); let f=pool.filter(x=>lvlFn(x)<=lv); return f.length>=6?f:pool; }
+function skeleton(en){ return (en||"").split(/\s+/).map(w=>{ const m=w.match(/[A-Za-z]/); return m? m[0]+"…" : w; }).join(" "); }
+
+let _voices=[];
+function loadVoices(){ _voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function speak(text, rate){
+  if(rate===undefined){ try{ rate=ttsRate(); }catch(e){ rate=0.9; } }
+  if(!window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);
+    u.lang="en-US"; u.rate=rate;
+    const v=_voices.find(v=>/en-US/i.test(v.lang))||_voices.find(v=>/^en/i.test(v.lang));
+    if(v) u.voice=v; speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+function getStreak(){ return store("dv4_streak")||{count:0,last:null}; }
+function markDone(kind){
+  const d=todayKey(); let done=store("dv4_done"); if(!done||done.date!==d) done={date:d,speak:false,vocab:false};
+  done[kind]=true; store("dv4_done",done);
+  if(kind==='speak'){
+    const s=getStreak();
+    if(s.last!==d){
+      const y=new Date(Date.now()-86400000).toISOString().slice(0,10);
+      s.count = (s.last===y)? s.count+1 : 1;
+      s.last=d; store("dv4_streak",s);
+    }
+  }
+  renderHome();
+}
+function doneToday(){ const d=store("dv4_done"); return (d&&d.date===todayKey())?d:{speak:false,vocab:false}; }
+
+function allPhrases(){ const out=[]; (QUESTION_DATA||[]).forEach(cat=>cat.items.forEach((it,i)=>out.push({en:it.en,jp:it.jp,cat:cat.label,id:cat.id+"-"+i}))); return out; }
+function pickDaily(arr,n,offset){ const out=[],L=arr.length; for(let i=0;i<n;i++){ out.push(arr[(dayIndex()*7+offset+i)%L]); } return out; }
+function shaky(){ return store("dv4_shaky")||[]; }
+function flagShaky(id,on){ let s=shaky(); s=s.filter(x=>x!==id); if(on) s.unshift(id); store("dv4_shaky",s.slice(0,40)); }
+
+function renderHome(){
+  const s=getStreak(); $("#streakN").textContent=s.count;
+  const dt=doneToday();
+  $("#homeSpeakDone").classList.toggle("hidden", !dt.speak);
+  $("#startSpeak").classList.toggle("hidden", dt.speak);
+  $("#restartSpeak").style.display = dt.speak? "block":"none";
+  const tw=todayWords(); const known=tw.filter(w=>wordKnown(w.word)).length;
+  const pct=Math.round(known/tw.length*100);
+  const off=144-(144*pct/100); $("#ringFg").setAttribute("stroke-dashoffset",off); $("#ringLab").textContent=pct+"%";
+  $("#vocabSub").textContent = dt.vocab? "今日はチェック済み。復習もOK。" : `今日の${tw.length}語 · 既知 ${known}/${tw.length}`;
+}
+
+const FREE_PROMPTS=[
+  {jp:"自分のスタートアップ/仕事を2文で紹介して", hint:"We're a ... that helps ... ."},
+  {jp:"今日このイベントに来た理由を一言で", hint:"I'm here to ... ."},
+  {jp:"相手のプロダクトに興味を持ったと伝えて、質問を一つ", hint:"That sounds interesting — could you tell me ... ?"},
+  {jp:"連絡先を交換したいと丁寧に切り出して", hint:"Would it be okay to connect on ... ?"},
+  {jp:"会話を気持ちよく締めて", hint:"It was great talking with you. Let's keep in touch."},
+  {jp:"自分が日本のスタートアップ事情に詳しいと伝えて", hint:"I follow the Japanese startup scene pretty closely."},
+  {jp:"聞き取れなかったので、もう一度言ってほしいと頼んで", hint:"Sorry, could you say that again?"},
+  {jp:"相手の課題を一つ尋ねて", hint:"What's the biggest challenge you're facing right now?"}
+];
+let SESS=null;
+function buildSession(){
+  const lv=getLevel();
+  const pool=levelPool(allPhrases(), phraseLevel);     // レベルに合うフレーズ帯
+  const all=allPhrases(); const byId={}; all.forEach(p=>byId[p.id]=p);
+  const sh=shaky();
+  const shakyP=sh.map(id=>byId[id]).filter(Boolean).slice(0,3);
+  const counts=({1:[4,3],2:[3,5],3:[2,6],4:[2,6]})[lv]||[3,5];
+  const warm=pickDaily(pool,counts[0],0);
+  let prod=pickDaily(pool,counts[1],3).filter(p=>!shakyP.find(x=>x.id===p.id));
+  prod=[...shakyP,...prod].slice(0,counts[1]);
+  const free=FREE_PROMPTS[dayIndex()%FREE_PROMPTS.length];
+  const steps=[];
+  warm.forEach(p=>steps.push({type:"warm",p}));
+  prod.forEach(p=>steps.push({type:"prod",p}));
+  steps.push({type:"free",p:free});
+  steps.push({type:"done"});
+  SESS={steps,i:0};
+}
+function startSpeak(){ buildSession(); show("speak"); renderStep(); }
+function renderStep(){
+  const st=SESS.steps[SESS.i]; const total=SESS.steps.length-1;
+  $("#speakBar").style.width=Math.round(SESS.i/total*100)+"%";
+  const labels={warm:"ウォームアップ",prod:"声に出して返す",free:"フリートーク",done:"完了"};
+  $("#stepPill").textContent=`${labels[st.type]} ${st.type==='done'?'':'· '+(SESS.i+1)+'/'+total}`;
+  const c=$("#speakCard");
+  if(st.type==="warm"){
+    c.innerHTML=`<div class="cat-tag">${st.p.cat}</div>
+      <div class="en-line">${st.p.en}</div><div class="en-jp">${st.p.jp}</div>
+      <div class="speakbox">🔊 聞いて、声に出して真似しよう(シャドーイング)</div>
+      <div class="grid2"><button class="btn-ghost" id="rep">🔊 もう一度</button><button class="btn-primary" id="next">言えた →</button></div>`;
+    speak(st.p.en); $("#rep").onclick=()=>speak(st.p.en); $("#next").onclick=nextStep;
+  }
+  else if(st.type==="prod"){
+    const hint = getLevel()===1 ? `<div class="muted small">ヒント: <span class="en-jp">${skeleton(st.p.en)}</span></div>` : "";
+    c.innerHTML=`<div class="cat-tag">${st.p.cat}</div>
+      <div class="muted small">日本語を見て、英語で声に出してみよう👇</div>
+      <div class="jp-prompt">${st.p.jp}</div>${hint}
+      <div id="ansArea"><button class="btn-accent" id="reveal">英語を確認する</button></div>`;
+    $("#reveal").onclick=()=>{
+      $("#ansArea").innerHTML=`<div class="en-line">${st.p.en}</div>
+        <button class="btn-ghost btn-sm" id="rep" style="margin-bottom:12px">🔊 聞く</button>
+        <div class="grid2"><button class="btn-line" id="again">もう一度(苦手)</button><button class="btn-primary" id="next">スラスラ言えた →</button></div>`;
+      speak(st.p.en); $("#rep").onclick=()=>speak(st.p.en);
+      $("#again").onclick=()=>{ flagShaky(st.p.id,true); toast("苦手に登録。近いうちに再出題します"); nextStep(); };
+      $("#next").onclick=()=>{ flagShaky(st.p.id,false); nextStep(); };
+    };
+  }
+  else if(st.type==="free"){
+    const rec = ('webkitSpeechRecognition' in window)||('SpeechRecognition' in window);
+    c.innerHTML=`<div class="cat-tag">🗣️ フリートーク</div>
+      <div class="jp-prompt">${st.p.jp}</div>
+      <div class="muted small">ヒント: <span class="en-jp">${st.p.hint}</span></div>
+      <div class="speakbox" id="heardBox">${rec?"🎤 ボタンを押して英語で話すと、聞き取り結果が出ます(任意)":"声に出して言ってみよう(自分のペースでOK)"}</div>
+      ${rec?'<button class="btn-ghost" id="mic" style="margin-bottom:10px">🎤 話す</button>':''}
+      <button class="btn-primary" id="next">できた → 完了</button>`;
+    if(rec) $("#mic").onclick=micTry;
+    $("#next").onclick=nextStep;
+  }
+  else {
+    markDone("speak");
+    const s=getStreak();
+    c.innerHTML=`<div class="center">
+      <div class="big-emoji">🎉</div>
+      <h2>今日の5分、完了！</h2>
+      <p class="muted">🔥 連続 <b style="color:var(--warn)">${s.count}</b> 日。続けるほどイベントで口が動きます。</p>
+      <button class="btn-primary" id="toHome" style="margin-top:12px">ホームへ</button>
+      <button class="btn-line btn-sm" id="toVocab" style="width:100%;margin-top:10px">ついでに単語も(おまけ)</button>
+    </div>`;
+    $("#toHome").onclick=()=>show("home");
+    $("#toVocab").onclick=()=>{ show("vocab"); renderVocab(); };
+  }
+}
+function nextStep(){ if(SESS.i<SESS.steps.length-1){ SESS.i++; renderStep(); } }
+function micTry(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return;
+  const r=new SR(); r.lang="en-US"; r.interimResults=false; r.maxAlternatives=1;
+  $("#heardBox").innerHTML="🎤 聞き取り中…";
+  r.onresult=(e)=>{ const t=e.results[0][0].transcript; $("#heardBox").innerHTML='聞き取り: <span class="heard">"'+t+'"</span>'; };
+  r.onerror=()=>{ $("#heardBox").textContent="うまく聞き取れませんでした。もう一度どうぞ。"; };
+  try{ r.start(); }catch(e){}
+}
+
+function wordKnown(w){ const k=store("dv4_words")||{}; return !!k[w]; }
+function setWordKnown(w,on){ const k=store("dv4_words")||{}; if(on)k[w]=1; else delete k[w]; store("dv4_words",k); }
+function todayWords(){
+  const cats=Object.keys(WORD_DATA); const out=[]; const lv=getLevel();
+  cats.forEach((c)=>{ let arr=WORD_DATA[c].filter(w=>wordLevel(w.word)<=lv); if(arr.length<3) arr=WORD_DATA[c];
+    for(let i=0;i<3;i++){ out.push(arr[(dayIndex()*3+i)%arr.length]); } });
+  return out;
+}
+let VTAB="learn";
+function renderVocab(){
+  const tw=todayWords(); const known=tw.filter(w=>wordKnown(w.word)).length;
+  $("#vocabCount").textContent=`既知 ${known}/${tw.length}`;
+  $("#vLearn").innerHTML = tw.map((w,idx)=>`
+    <div class="witem">
+      <div class="row"><div class="wword">${w.word}</div><div class="spacer"></div>
+        <button class="iconbtn rep" data-w="${w.word}">🔊</button>
+        <button class="iconbtn kn" data-w="${w.word}">${wordKnown(w.word)?"✅":"⬜"}</button></div>
+      <div class="wmean reveal" data-i="${idx}" style="cursor:pointer">${wordKnown(w.word)?w.meaning:"タップで意味"}</div>
+      <div class="en-jp" data-sent="${idx}" style="margin-top:6px;${wordKnown(w.word)?'':'display:none'}">${w.sentence}<br><span class="muted">${w.jp}</span></div>
+    </div>`).join("");
+  $("#vLearn").querySelectorAll(".rep").forEach(b=>b.onclick=()=>speak(b.dataset.w));
+  $("#vLearn").querySelectorAll(".reveal").forEach(el=>el.onclick=()=>{ const i=el.dataset.i; el.textContent=tw[i].meaning; $('#vLearn').querySelector('[data-sent="'+i+'"]').style.display="block"; });
+  $("#vLearn").querySelectorAll(".kn").forEach(b=>b.onclick=()=>{ const on=!wordKnown(b.dataset.w); setWordKnown(b.dataset.w,on); markDone("vocab"); renderVocab(); });
+  renderHome();
+}
+function renderQuiz(){
+  const tw=todayWords(); const pool=Object.values(WORD_DATA).flat();
+  const qs=tw.slice(0,5).map(w=>{ const opts=[w.meaning]; while(opts.length<4){ const r=pool[Math.floor(Math.random()*pool.length)].meaning; if(!opts.includes(r))opts.push(r);} opts.sort(()=>Math.random()-.5); return {w,opts}; });
+  let i=0,score=0;
+  const box=$("#vQuiz");
+  function draw(){
+    if(i>=qs.length){ box.innerHTML=`<div class="card center"><div class="big-emoji">${score>=4?"🌟":"👍"}</div><h2>${score}/${qs.length} 正解</h2><button class="btn-primary" id="again" style="margin-top:10px">もう一度</button></div>`; $("#again").onclick=()=>{renderQuiz();}; markDone("vocab"); return; }
+    const q=qs[i];
+    box.innerHTML=`<div class="card"><div class="muted small">Q${i+1}/${qs.length}</div><div class="en-line">${q.w.word}</div>
+      ${q.opts.map(o=>`<button class="btn-ghost opt" style="width:100%;margin-top:8px;text-align:left">${o}</button>`).join("")}</div>`;
+    box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(b.textContent===q.w.meaning){score++;b.style.background="#16432b";} else {b.style.background="#4a1d1d"; } setTimeout(()=>{i++;draw();},450); });
+  }
+  draw();
+}
+
+function show(id){ ["home","speak","vocab"].forEach(s=>$("#"+s).classList.toggle("hidden",s!==id)); window.scrollTo(0,0); }
+$("#startSpeak").onclick=startSpeak;
+$("#restartSpeak").onclick=startSpeak;
+$("#speakExit").onclick=()=>show("home");
+$("#startVocab").onclick=()=>{ show("vocab"); VTAB="learn"; renderVocab(); };
+$("#vocabExit").onclick=()=>show("home");
+document.querySelectorAll("[data-vtab]").forEach(b=>b.onclick=()=>{
+  VTAB=b.dataset.vtab; document.querySelectorAll("[data-vtab]").forEach(x=>x.classList.toggle("on",x===b));
+  $("#vLearn").classList.toggle("hidden",VTAB!=="learn"); $("#vQuiz").classList.toggle("hidden",VTAB!=="quiz");
+  if(VTAB==="quiz") renderQuiz(); else renderVocab();
+});
+$("#openSettings").onclick=()=>$("#settingsBox").classList.toggle("hidden");
+// level UI
+function renderLevelUI(){ const lv=getLevel(); const lc=$("#lvlChip"); if(lc)lc.textContent=LEVELS[lv]+" ▾";
+  document.querySelectorAll("#lvlBtns [data-lvl]").forEach(x=>{ const on=parseInt(x.dataset.lvl)===lv; x.style.background=on?"var(--accent2)":"transparent"; x.style.color=on?"#062336":"var(--sub)"; x.style.borderColor=on?"var(--accent2)":"var(--line)"; });
+}
+$("#lvlChip").onclick=()=>{ $("#settingsBox").classList.remove("hidden"); $("#settingsBox").scrollIntoView({behavior:"smooth",block:"center"}); };
+document.querySelectorAll("#lvlBtns [data-lvl]").forEach(b=>b.onclick=()=>{ setLevel(parseInt(b.dataset.lvl)); toast("レベル: "+LEVELS[getLevel()]); renderLevelUI(); renderHome(); });
+(function(){ const r=store("dv4_rem"); if(r) $("#remTime").value=r; })();
+$("#saveRem").onclick=()=>{ const v=$("#remTime").value; store("dv4_rem",v); if(window.Notification&&Notification.permission!=="granted"){Notification.requestPermission();} toast("リマインドを保存: "+v); scheduleRem(); };
+function scheduleRem(){ const v=store("dv4_rem"); if(!v||!window.Notification) return;
+  clearInterval(window._remI); window._remI=setInterval(()=>{ const now=new Date().toTimeString().slice(0,5); const dt=doneToday();
+    if(now===v && !dt.speak && Notification.permission==="granted"){ new Notification("Event English Daily",{body:"今日の5分、やってみよう🎤"}); } },30000);
+}
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); window._ip=e; $("#installHint").innerHTML='⬇︎ <a href="#" id="instLink">ホーム画面に追加する</a>'; const l=$("#instLink"); if(l)l.onclick=(ev)=>{ev.preventDefault(); window._ip.prompt();}; });
+
+renderLevelUI(); renderHome(); scheduleRem();
+</script>
+</body>
+</html>
