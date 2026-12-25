@@ -1,7 +1,7 @@
 // Daily Vocab 5. Keep the original Pages scope and the legacy app's data.
 const scope = self.registration.scope;
 const prefix = 'daily-vocab5-' + scope + '#';
-const hash = 'cc5eebf421c4ae1bcc65d31d2d0e17ad189451db375dab67c55346ac236d1583';
+const hash = '3af897b14a2895210650b9c467115ab368b51d9262e35927d9748d7b751dae8f';
 const name = prefix + hash + '-1';
 const url = file => new URL(file, scope).href;
 const main = url('index.html');
@@ -29,7 +29,7 @@ self.addEventListener('activate', event => event.waitUntil((async () => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const request = new URL(event.request.url);
-  if (['?v=5','?v=5.1'].includes(request.search)) request.search = '';
+  if (['?v=5','?v=5.1','?v=5.1w'].includes(request.search)) request.search = '';
   const path = request.href === scope ? main : request.href;
   if (!files.includes(path)) return;
   event.respondWith(caches.open(name).then(cache => cache.match(path))
