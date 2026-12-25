@@ -1,24 +1,37 @@
-/* Event English Daily — service worker (offline cache) */
-const CACHE = "eed-v4-1";
-const ASSETS = ["./", "./index.html", "./words.js", "./questions.js", "./manifest.webmanifest"];
+// Daily Vocab 5. Keep the original Pages scope and the legacy app's data.
+const scope = self.registration.scope;
+const prefix = 'daily-vocab5-' + scope + '#';
+const hash = '4f6ed5b54d539ee40bb7baac398615c99d790bae1f2bb198bc1d2477258faaa2';
+const name = prefix + hash + '-1';
+const url = file => new URL(file, scope).href;
+const main = url('index.html');
+const files = ['index.html','manifest.webmanifest','icon-192.png','icon-512.png',
+               'v4.html','words.js','questions.js'].map(url);
 
-self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
-});
-
-self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
-      const copy = res.clone();
-      caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-      return res;
-    }).catch(() => caches.match("./index.html")))
-  );
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(name);
+  await cache.addAll(files.map(path => new Request(path, {cache:'no-cache'})));
+  const html = await cache.match(main);
+  const digest = await crypto.subtle.digest('SHA-256', await html.arrayBuffer());
+  const actual = Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2,'0')).join('');
+  if (actual !== hash) {
+    await caches.delete(name);
+    throw Error('Waiting for the matching HTML release');
+  }
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  for (const key of await caches.keys()) {
+    if (key.startsWith(prefix) && key !== name) await caches.delete(key);
+  }
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const request = new URL(event.request.url);
+  if (request.search === '?v=5') request.search = '';
+  const path = request.href === scope ? main : request.href;
+  if (!files.includes(path)) return;
+  event.respondWith(caches.open(name).then(cache => cache.match(path))
+    .then(hit => hit || fetch(event.request)));
 });
